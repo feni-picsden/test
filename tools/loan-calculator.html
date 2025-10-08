@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free loan EMI calculator - Calculate monthly installments, total interest, and total payment for your loan.">
+    <meta name="keywords" content="loan calculator, EMI calculator, installment calculator, mortgage calculator">
+    <title>Loan EMI Calculator - Calculate Monthly Payments | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Loan EMI Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>💰 Loan EMI Calculator</h1>
+                    <p>Calculate monthly loan installments with total interest</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our EMI (Equated Monthly Installment) calculator helps you plan your loans by calculating exact monthly payments. Whether you're considering a home loan, car loan, personal loan, or any other financing option, this tool provides accurate calculations in seconds. Enter your loan amount, interest rate, and tenure to instantly see your monthly EMI, total interest payable, and total amount you'll repay. Understanding your EMI helps you budget better, compare loan offers, and make informed financial decisions. The calculator uses the standard EMI formula used by banks and financial institutions, ensuring reliable results for your loan planning needs.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>loan amount</strong> you want to borrow (in dollars)</li>
+                        <li>Input the <strong>annual interest rate</strong> percentage offered by your lender</li>
+                        <li>Specify the <strong>loan tenure in months</strong> (e.g., 12, 24, 36)</li>
+                        <li>Click <strong>"Calculate EMI"</strong> to see your results</li>
+                        <li>Review your monthly EMI, total interest, and total payment amount</li>
+                        <li>Adjust values to compare different loan scenarios and find the best option</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateEMI();">
+                        <div class="form-group">
+                            <label for="principal">Loan Amount ($):</label>
+                            <input type="number" id="principal" class="input-field" placeholder="e.g., 100000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rate">Interest Rate (% per annum):</label>
+                            <input type="number" id="rate" class="input-field" placeholder="e.g., 10" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tenure">Loan Tenure (months):</label>
+                            <input type="number" id="tenure" class="input-field" placeholder="e.g., 12" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate EMI</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                        <a href="percentage-change.html" class="related-card">
+                            <div class="tool-icon">📈</div>
+                            <div class="tool-name">Percentage Change</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateEMI() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const tenure = parseFloat(document.getElementById('tenure').value);
+            
+            const principalError = validateNumber(principal, 'loan amount');
+            const rateError = validateNumber(rate, 'interest rate');
+            const tenureError = validateNumber(tenure, 'tenure');
+            
+            if (principalError || rateError || tenureError) {
+                showResult('result', principalError || rateError || tenureError, true);
+                return;
+            }
+            
+            const monthlyRate = rate / (12 * 100);
+            const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) / 
+                        (Math.pow(1 + monthlyRate, tenure) - 1);
+            
+            const totalAmount = emi * tenure;
+            const totalInterest = totalAmount - principal;
+            
+            showResult('result', `
+                <h3>Loan EMI Breakdown:</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    $${emi.toFixed(2)} <span style="font-size: 1rem; font-weight: normal;">/month</span>
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <table style="width: 100%; line-height: 2;">
+                    <tr><td><strong>Principal Amount:</strong></td><td style="text-align: right;">$${principal.toLocaleString()}</td></tr>
+                    <tr><td><strong>Total Interest:</strong></td><td style="text-align: right; color: #dc3545;">$${totalInterest.toFixed(2)}</td></tr>
+                    <tr><td><strong>Total Payment:</strong></td><td style="text-align: right; font-weight: 700;">$${totalAmount.toFixed(2)}</td></tr>
+                    <tr><td><strong>Loan Duration:</strong></td><td style="text-align: right;">${tenure} months</td></tr>
+                </table>
+            `);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online age calculator - Calculate your exact age in years, months, days, hours, and minutes. Easy to use age difference calculator.">
+    <meta name="keywords" content="age calculator, calculate age, age difference, date of birth calculator">
+    <title>Age Calculator - Calculate Your Exact Age | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tool Page Content -->
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Age Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>🎂 Age Calculator</h1>
+                    <p>Calculate your exact age in years, months, days, and more</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our free online age calculator helps you determine your exact age with precision. Simply enter your date of birth, and instantly get your age calculated in years, months, days, hours, and even minutes. This tool is perfect for filling out forms, tracking milestones, calculating age differences, or satisfying your curiosity about exactly how long you've been alive. The calculator automatically accounts for leap years and varying month lengths, ensuring accurate results every time. Whether you need to know your age for official documents, birthday planning, or just for fun, this calculator provides comprehensive age information in seconds.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Select your <strong>date of birth</strong> using the date picker</li>
+                        <li>Click the <strong>"Calculate Age"</strong> button</li>
+                        <li>View your exact age in years, months, and days</li>
+                        <li>See additional statistics including total months, weeks, days, hours, and minutes</li>
+                        <li>Use the results for any purpose - forms, planning, or personal knowledge</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form id="ageForm" onsubmit="event.preventDefault(); calculateAge();">
+                        <div class="form-group">
+                            <label for="birthdate">Date of Birth:</label>
+                            <input type="date" id="birthdate" class="input-field" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate Age</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <!-- Related Tools -->
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="date-difference.html" class="related-card">
+                            <div class="tool-icon">📅</div>
+                            <div class="tool-name">Date Difference</div>
+                        </a>
+                        <a href="leap-year-checker.html" class="related-card">
+                            <div class="tool-icon">📆</div>
+                            <div class="tool-name">Leap Year Checker</div>
+                        </a>
+                        <a href="countdown-timer.html" class="related-card">
+                            <div class="tool-icon">⏱️</div>
+                            <div class="tool-name">Countdown Timer</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateAge() {
+            const birthdate = document.getElementById('birthdate').value;
+            
+            if (!birthdate) {
+                showResult('result', '⚠️ Please select your date of birth', true);
+                return;
+            }
+            
+            const birthDate = new Date(birthdate);
+            const today = new Date();
+            
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+            const totalMonths = years * 12 + months;
+            const totalWeeks = Math.floor(totalDays / 7);
+            
+            showResult('result', `
+                <h3>Your Age:</h3>
+                <p style="font-size: 1.5rem; font-weight: 600; color: #007BFF; margin: 1rem 0;">
+                    ${years} years, ${months} months, and ${days} days
+                </p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">
+                <p><strong>Total Months:</strong> ${totalMonths} months</p>
+                <p><strong>Total Weeks:</strong> ${totalWeeks} weeks</p>
+                <p><strong>Total Days:</strong> ${totalDays} days</p>
+                <p><strong>Total Hours:</strong> ${(totalDays * 24).toLocaleString()} hours</p>
+                <p><strong>Total Minutes:</strong> ${(totalDays * 24 * 60).toLocaleString()} minutes</p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

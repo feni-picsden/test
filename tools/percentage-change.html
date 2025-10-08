@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Percentage increase/decrease calculator - Calculate percentage change between two values.">
+    <meta name="keywords" content="percentage change, percentage increase, percentage decrease, change calculator">
+    <title>Percentage Increase/Decrease Calculator | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Percentage Change Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📈 Percentage Increase/Decrease</h1>
+                    <p>Calculate percentage change between two values</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Calculate the percentage increase or decrease between any two values with our intuitive calculator. Essential for analyzing business growth, tracking weight loss or gain, understanding price changes, evaluating stock performance, comparing sales figures, or measuring any type of change over time. The tool automatically determines whether the change is an increase or decrease and calculates the exact percentage difference. Perfect for business analytics, personal finance tracking, academic research, diet monitoring, investment analysis, or any situation where you need to quantify change as a percentage. Shows both the absolute change and percentage change for complete understanding.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>original value</strong> (starting point)</li>
+                        <li>Enter the <strong>new value</strong> (ending point)</li>
+                        <li>Click <strong>"Calculate"</strong> to see the percentage change</li>
+                        <li>View whether it's an increase (📈) or decrease (📉)</li>
+                        <li>See both the absolute change and percentage change</li>
+                        <li><strong>Example:</strong> From 100 to 150 = 50% increase | From 200 to 150 = 25% decrease</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculatePercentageChange();">
+                        <div class="form-group">
+                            <label for="original-value">Original Value:</label>
+                            <input type="number" id="original-value" class="input-field" placeholder="e.g., 100" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-value">New Value:</label>
+                            <input type="number" id="new-value" class="input-field" placeholder="e.g., 150" step="0.01" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="loan-calculator.html" class="related-card">
+                            <div class="tool-icon">💰</div>
+                            <div class="tool-name">Loan Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculatePercentageChange() {
+            const originalValue = parseFloat(document.getElementById('original-value').value);
+            const newValue = parseFloat(document.getElementById('new-value').value);
+            
+            const originalError = validateNumber(originalValue, 'original value');
+            const newError = validateNumber(newValue, 'new value');
+            
+            if (originalError || newError) {
+                showResult('result', originalError || newError, true);
+                return;
+            }
+            
+            if (originalValue === 0) {
+                showResult('result', '⚠️ Original value cannot be zero', true);
+                return;
+            }
+            
+            const change = newValue - originalValue;
+            const percentageChange = (change / originalValue) * 100;
+            const changeType = change > 0 ? 'Increase' : change < 0 ? 'Decrease' : 'No Change';
+            const emoji = change > 0 ? '📈' : change < 0 ? '📉' : '➡️';
+            const color = change > 0 ? '#28a745' : change < 0 ? '#dc3545' : '#007BFF';
+            
+            showResult('result', `
+                <h3>Percentage ${changeType}:</h3>
+                <div style="text-align: center; margin: 1.5rem 0;">
+                    <div style="font-size: 3rem;">${emoji}</div>
+                    <p style="font-size: 2.5rem; font-weight: 700; color: ${color}; margin: 1rem 0;">
+                        ${Math.abs(percentageChange).toFixed(2)}%
+                    </p>
+                    <p style="font-size: 1.2rem; color: ${color}; font-weight: 600;">
+                        ${changeType}
+                    </p>
+                </div>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <table style="width: 100%; line-height: 2.5;">
+                    <tr>
+                        <td><strong>Original Value:</strong></td>
+                        <td style="text-align: right;">${originalValue}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>New Value:</strong></td>
+                        <td style="text-align: right;">${newValue}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Absolute Change:</strong></td>
+                        <td style="text-align: right; color: ${color};">${change >= 0 ? '+' : ''}${change.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Percentage Change:</strong></td>
+                        <td style="text-align: right; font-weight: 700; color: ${color};">${change >= 0 ? '+' : ''}${percentageChange.toFixed(2)}%</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    Formula: ((New - Original) ÷ Original) × 100
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

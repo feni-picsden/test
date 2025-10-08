@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Utility Tools - Get in touch with us for questions, feedback, or suggestions about our free online calculators and tools.">
+    <meta name="keywords" content="contact us, utility tools support, feedback, calculator help">
+    <title>Contact Us - Utility Tools | Get in Touch</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-item">Home</a>
+                    <a href="index.html#tools" class="nav-item">All Tools</a>
+                    <a href="about.html" class="nav-item">About</a>
+                    <a href="contact.html" class="nav-item active">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span>
+                <span>Contact Us</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>Contact Us</h1>
+                    <p>We'd love to hear from you!</p>
+                </div>
+
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">Get in Touch</h2>
+                    <p style="line-height: 1.8; color: #555; font-size: 1.05rem;">
+                        Have a question, suggestion, or feedback? We're here to help! Whether you've found a bug, want to request a new tool, or just want to say hello, we'd love to hear from you.
+                    </p>
+                </div>
+
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1.5rem;">Send Us a Message</h2>
+                    <form id="contactForm" onsubmit="event.preventDefault(); submitContact();">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name *</label>
+                            <input type="text" id="contact-name" class="input-field" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Your Email *</label>
+                            <input type="email" id="contact-email" class="input-field" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject">Subject *</label>
+                            <select id="contact-subject" class="input-field" required>
+                                <option value="">-- Select a subject --</option>
+                                <option value="feedback">General Feedback</option>
+                                <option value="bug">Report a Bug</option>
+                                <option value="feature">Feature Request</option>
+                                <option value="question">Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Your Message *</label>
+                            <textarea id="contact-message" class="input-field" rows="6" placeholder="Tell us what's on your mind..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+
+                    <div id="contact-result" class="result-box" style="margin-top: 1.5rem;"></div>
+                </div>
+
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1.5rem;">Frequently Asked Questions</h2>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #333; margin-bottom: 0.5rem; font-size: 1.1rem;">Are these tools really free?</h3>
+                        <p style="color: #666; line-height: 1.6;">Yes! All our tools are 100% free to use with no hidden costs, subscriptions, or registration required.</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #333; margin-bottom: 0.5rem; font-size: 1.1rem;">Do you store my calculation data?</h3>
+                        <p style="color: #666; line-height: 1.6;">No. All calculations happen in your browser. We don't store, track, or have access to your calculation data.</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #333; margin-bottom: 0.5rem; font-size: 1.1rem;">Can I use these tools on my phone?</h3>
+                        <p style="color: #666; line-height: 1.6;">Absolutely! Our website is fully responsive and works perfectly on all devices including smartphones and tablets.</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 style="color: #333; margin-bottom: 0.5rem; font-size: 1.1rem;">Can I request a new tool?</h3>
+                        <p style="color: #666; line-height: 1.6;">Yes! We're always looking to add new tools based on user needs. Use the contact form above to suggest a new calculator or converter.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: #333; margin-bottom: 0.5rem; font-size: 1.1rem;">How accurate are your calculators?</h3>
+                        <p style="color: #666; line-height: 1.6;">We use standard mathematical formulas and tested algorithms to ensure accuracy. However, please see our <a href="disclaimer.html" style="color: #007BFF;">Disclaimer</a> for important notes about using calculation results.</p>
+                    </div>
+                </div>
+
+                <div style="padding: 2rem; background: #f8f9fa; border-radius: 12px; text-align: center;">
+                    <h3 style="color: #007BFF; margin-bottom: 1rem;">Alternative Ways to Reach Us</h3>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 1rem;">
+                        You can also reach us at: <strong>support@utilitytools.com</strong>
+                    </p>
+                    <p style="color: #999; font-size: 0.9rem;">
+                        We typically respond within 24-48 hours during business days.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Utility Tools</h3>
+                    <p>Free online calculators and converters for everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function submitContact() {
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            
+            if (!name || !email || !subject || !message) {
+                showResult('contact-result', '⚠️ Please fill in all required fields', true);
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showResult('contact-result', '⚠️ Please enter a valid email address', true);
+                return;
+            }
+            
+            // In a real implementation, you would send this data to a server
+            // For now, we'll show a success message
+            showResult('contact-result', `
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                    <h3 style="color: #28a745; margin-bottom: 1rem;">Message Sent Successfully!</h3>
+                    <p>Thank you for contacting us, ${name}. We'll get back to you at ${email} as soon as possible.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        Note: This is a demo. In production, this form would send an actual email.
+                    </p>
+                </div>
+            `);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
+

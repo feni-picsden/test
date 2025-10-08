@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Area calculator - Calculate area of rectangle, circle, and triangle shapes.">
+    <meta name="keywords" content="area calculator, rectangle area, circle area, triangle area">
+    <title>Area Calculator - Rectangle, Circle, Triangle | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Area Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📐 Area Calculator</h1>
+                    <p>Calculate area of different shapes</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Calculate the area of common geometric shapes including rectangles, circles, and triangles with our easy-to-use area calculator. Essential for home renovation projects, flooring calculations, painting estimates, garden planning, geometry homework, construction projects, or any task requiring area measurements. Simply select your shape, enter the required dimensions, and get instant accurate calculations. The tool uses standard mathematical formulas and displays the formula used for educational reference. Perfect for students learning geometry, homeowners planning improvements, professionals in construction or design, or anyone needing quick area calculations for practical applications.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Select the <strong>shape type</strong> (Rectangle, Circle, or Triangle)</li>
+                        <li>Enter the required dimensions that appear:
+                            <ul style="margin-top: 0.5rem;">
+                                <li><strong>Rectangle:</strong> Length and Width</li>
+                                <li><strong>Circle:</strong> Radius</li>
+                                <li><strong>Triangle:</strong> Base and Height</li>
+                            </ul>
+                        </li>
+                        <li>Click <strong>"Calculate Area"</strong> to see the result</li>
+                        <li>View the area in square units along with the formula used</li>
+                        <li><strong>Example:</strong> Rectangle with length 10 and width 5 = 50 square units</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateArea();">
+                        <div class="form-group">
+                            <label for="shape-type">Select Shape:</label>
+                            <select id="shape-type" class="input-field" onchange="updateAreaInputs()">
+                                <option value="rectangle">Rectangle</option>
+                                <option value="circle">Circle</option>
+                                <option value="triangle">Triangle</option>
+                            </select>
+                        </div>
+
+                        <div id="area-inputs">
+                            <div class="form-group">
+                                <label for="area-length">Length:</label>
+                                <input type="number" id="area-length" class="input-field" placeholder="e.g., 10" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="area-width">Width:</label>
+                                <input type="number" id="area-width" class="input-field" placeholder="e.g., 5" step="0.01">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate Area</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="volume-calculator.html" class="related-card">
+                            <div class="tool-icon">📦</div>
+                            <div class="tool-name">Volume Calculator</div>
+                        </a>
+                        <a href="speed-calculator.html" class="related-card">
+                            <div class="tool-icon">🚗</div>
+                            <div class="tool-name">Speed Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function updateAreaInputs() {
+            const shape = document.getElementById('shape-type').value;
+            const inputsDiv = document.getElementById('area-inputs');
+            
+            if (shape === 'rectangle') {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="area-length">Length:</label>
+                        <input type="number" id="area-length" class="input-field" placeholder="e.g., 10" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area-width">Width:</label>
+                        <input type="number" id="area-width" class="input-field" placeholder="e.g., 5" step="0.01" required>
+                    </div>
+                `;
+            } else if (shape === 'circle') {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="area-radius">Radius:</label>
+                        <input type="number" id="area-radius" class="input-field" placeholder="e.g., 7" step="0.01" required>
+                    </div>
+                `;
+            } else {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="area-base">Base:</label>
+                        <input type="number" id="area-base" class="input-field" placeholder="e.g., 10" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area-height">Height:</label>
+                        <input type="number" id="area-height" class="input-field" placeholder="e.g., 8" step="0.01" required>
+                    </div>
+                `;
+            }
+        }
+
+        function calculateArea() {
+            const shape = document.getElementById('shape-type').value;
+            let area;
+            let formula;
+            
+            if (shape === 'rectangle') {
+                const length = parseFloat(document.getElementById('area-length').value);
+                const width = parseFloat(document.getElementById('area-width').value);
+                
+                const lengthError = validateNumber(length, 'length');
+                const widthError = validateNumber(width, 'width');
+                
+                if (lengthError || widthError) {
+                    showResult('result', lengthError || widthError, true);
+                    return;
+                }
+                
+                area = length * width;
+                formula = 'Length × Width';
+            } else if (shape === 'circle') {
+                const radius = parseFloat(document.getElementById('area-radius').value);
+                
+                const radiusError = validateNumber(radius, 'radius');
+                
+                if (radiusError) {
+                    showResult('result', radiusError, true);
+                    return;
+                }
+                
+                area = Math.PI * radius * radius;
+                formula = 'π × r²';
+            } else {
+                const base = parseFloat(document.getElementById('area-base').value);
+                const height = parseFloat(document.getElementById('area-height').value);
+                
+                const baseError = validateNumber(base, 'base');
+                const heightError = validateNumber(height, 'height');
+                
+                if (baseError || heightError) {
+                    showResult('result', baseError || heightError, true);
+                    return;
+                }
+                
+                area = 0.5 * base * height;
+                formula = '½ × Base × Height';
+            }
+            
+            showResult('result', `
+                <h3>Area Result:</h3>
+                <p style="font-size: 2.5rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${area.toFixed(2)} units²
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <p><strong>Shape:</strong> ${shape.charAt(0).toUpperCase() + shape.slice(1)}</p>
+                <p><strong>Formula:</strong> ${formula}</p>
+                <p><strong>Area:</strong> ${area.toFixed(2)} square units</p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

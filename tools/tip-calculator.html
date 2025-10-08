@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free tip calculator - Calculate tips and total bill amount easily. Perfect for restaurants and services.">
+    <meta name="keywords" content="tip calculator, gratuity calculator, bill calculator, restaurant tip">
+    <title>Tip Calculator - Calculate Tips & Total Bill | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Tip Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>💵 Tip Calculator</h1>
+                    <p>Calculate tips and split bills easily</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Never struggle with tip calculations again! Our tip calculator quickly computes the appropriate tip amount and total bill based on your desired tip percentage. Perfect for restaurants, bars, cafes, delivery services, and any situation where tipping is customary. The tool also includes a bill-splitting feature, making it easy to divide costs fairly among friends or colleagues. Whether you're tipping 10%, 15%, 20%, or any custom percentage, this calculator ensures you tip correctly and know exactly how much each person owes when dining in groups. Fast, accurate, and incredibly convenient for everyday use.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter your <strong>bill amount</strong> (before tip)</li>
+                        <li>Input your desired <strong>tip percentage</strong> (e.g., 15, 18, 20)</li>
+                        <li>Specify the <strong>number of people</strong> splitting the bill (default is 1)</li>
+                        <li>Click <strong>"Calculate Tip"</strong> to see results</li>
+                        <li>View the tip amount, total bill, and per-person amounts if splitting</li>
+                        <li><strong>Tip Guide:</strong> 15-18% for good service, 20%+ for excellent service</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateTip();">
+                        <div class="form-group">
+                            <label for="bill-amount">Bill Amount ($):</label>
+                            <input type="number" id="bill-amount" class="input-field" placeholder="e.g., 100" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tip-percent">Tip Percentage (%):</label>
+                            <input type="number" id="tip-percent" class="input-field" placeholder="e.g., 15" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="people">Number of People:</label>
+                            <input type="number" id="people" class="input-field" value="1" min="1" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate Tip</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                        <a href="currency-converter.html" class="related-card">
+                            <div class="tool-icon">💱</div>
+                            <div class="tool-name">Currency Converter</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateTip() {
+            const billAmount = parseFloat(document.getElementById('bill-amount').value);
+            const tipPercent = parseFloat(document.getElementById('tip-percent').value);
+            const people = parseInt(document.getElementById('people').value);
+            
+            const billError = validateNumber(billAmount, 'bill amount');
+            const tipError = validateNumber(tipPercent, 'tip percentage');
+            const peopleError = validateNumber(people, 'number of people');
+            
+            if (billError || tipError || peopleError) {
+                showResult('result', billError || tipError || peopleError, true);
+                return;
+            }
+            
+            const tipAmount = (billAmount * tipPercent) / 100;
+            const totalAmount = billAmount + tipAmount;
+            const perPerson = totalAmount / people;
+            const tipPerPerson = tipAmount / people;
+            
+            showResult('result', `
+                <h3>Tip Calculation:</h3>
+                <table style="width: 100%; line-height: 2.5; font-size: 1.05rem;">
+                    <tr>
+                        <td><strong>Bill Amount:</strong></td>
+                        <td style="text-align: right;">$${billAmount.toFixed(2)}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tip (${tipPercent}%):</strong></td>
+                        <td style="text-align: right; color: #28a745;">$${tipAmount.toFixed(2)}</td>
+                    </tr>
+                    <tr style="border-top: 2px solid #007BFF;">
+                        <td><strong>Total Amount:</strong></td>
+                        <td style="text-align: right; font-weight: 700; font-size: 1.3rem; color: #007BFF;">$${totalAmount.toFixed(2)}</td>
+                    </tr>
+                </table>
+                ${people > 1 ? `
+                    <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                    <h4>Per Person (${people} people):</h4>
+                    <table style="width: 100%; line-height: 2;">
+                        <tr>
+                            <td><strong>Amount per person:</strong></td>
+                            <td style="text-align: right;">$${perPerson.toFixed(2)}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tip per person:</strong></td>
+                            <td style="text-align: right;">$${tipPerPerson.toFixed(2)}</td>
+                        </tr>
+                    </table>
+                ` : ''}
+            `);
+        }
+    </script>
+</body>
+</html>
+

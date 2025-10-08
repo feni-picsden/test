@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simple calculator - Basic arithmetic operations including addition, subtraction, multiplication, and division.">
+    <meta name="keywords" content="simple calculator, basic calculator, arithmetic calculator, math calculator">
+    <title>Simple Calculator | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Simple Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>🧮 Simple Calculator</h1>
+                    <p>Basic arithmetic operations (+, −, ×, ÷)</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our simple calculator provides quick access to basic arithmetic operations including addition, subtraction, multiplication, and division. Perfect for everyday calculations, shopping math, splitting bills, quick homework checks, verifying receipts, or any situation where you need basic math without reaching for your phone's calculator app. The clean, user-friendly interface works just like a physical calculator with clickable number and operator buttons. The display shows your calculation in real-time, and the calculator handles decimal numbers for precise calculations. Fast, reliable, and always accessible right in your browser whenever you need to crunch numbers quickly.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Click the <strong>number buttons</strong> to enter your first number</li>
+                        <li>Click an <strong>operator button</strong> (+, −, ×, ÷) to select your operation</li>
+                        <li>Click numbers to enter your second number</li>
+                        <li>Click the <strong>equals button (=)</strong> to see the result</li>
+                        <li>Click <strong>"Clear"</strong> to reset and start a new calculation</li>
+                        <li><strong>Tip:</strong> The calculator supports decimal points for precise calculations</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <div class="calculator-display" id="calc-display">0</div>
+                    <div class="calculator-buttons">
+                        <button onclick="appendToCalc('7')" class="calc-btn">7</button>
+                        <button onclick="appendToCalc('8')" class="calc-btn">8</button>
+                        <button onclick="appendToCalc('9')" class="calc-btn">9</button>
+                        <button onclick="appendToCalc('/')" class="calc-btn operator">÷</button>
+                        
+                        <button onclick="appendToCalc('4')" class="calc-btn">4</button>
+                        <button onclick="appendToCalc('5')" class="calc-btn">5</button>
+                        <button onclick="appendToCalc('6')" class="calc-btn">6</button>
+                        <button onclick="appendToCalc('*')" class="calc-btn operator">×</button>
+                        
+                        <button onclick="appendToCalc('1')" class="calc-btn">1</button>
+                        <button onclick="appendToCalc('2')" class="calc-btn">2</button>
+                        <button onclick="appendToCalc('3')" class="calc-btn">3</button>
+                        <button onclick="appendToCalc('-')" class="calc-btn operator">−</button>
+                        
+                        <button onclick="appendToCalc('0')" class="calc-btn">0</button>
+                        <button onclick="appendToCalc('.')" class="calc-btn">.</button>
+                        <button onclick="calculateSimple()" class="calc-btn equals">=</button>
+                        <button onclick="appendToCalc('+')" class="calc-btn operator">+</button>
+                        
+                        <button onclick="clearCalc()" class="calc-btn clear">Clear</button>
+                    </div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="loan-calculator.html" class="related-card">
+                            <div class="tool-icon">💰</div>
+                            <div class="tool-name">Loan Calculator</div>
+                        </a>
+                        <a href="tip-calculator.html" class="related-card">
+                            <div class="tool-icon">💵</div>
+                            <div class="tool-name">Tip Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let calcDisplay = '0';
+        let calcMemory = null;
+        let calcOperator = null;
+
+        function appendToCalc(value) {
+            if (calcDisplay === '0' && value !== '.') {
+                calcDisplay = value;
+            } else if (['+', '-', '*', '/'].includes(value)) {
+                if (calcMemory !== null && calcOperator !== null) {
+                    calculateSimple();
+                }
+                calcMemory = parseFloat(calcDisplay);
+                calcOperator = value;
+                calcDisplay = '0';
+            } else {
+                if (value === '.' && calcDisplay.includes('.')) {
+                    return;
+                }
+                calcDisplay += value;
+            }
+            
+            document.getElementById('calc-display').textContent = calcDisplay;
+        }
+
+        function calculateSimple() {
+            if (calcMemory === null || calcOperator === null) {
+                return;
+            }
+            
+            const current = parseFloat(calcDisplay);
+            let result;
+            
+            switch (calcOperator) {
+                case '+':
+                    result = calcMemory + current;
+                    break;
+                case '-':
+                    result = calcMemory - current;
+                    break;
+                case '*':
+                    result = calcMemory * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        calcDisplay = 'Error: Div by 0';
+                        document.getElementById('calc-display').textContent = calcDisplay;
+                        calcMemory = null;
+                        calcOperator = null;
+                        setTimeout(() => {
+                            clearCalc();
+                        }, 1500);
+                        return;
+                    }
+                    result = calcMemory / current;
+                    break;
+            }
+            
+            calcDisplay = result.toString();
+            document.getElementById('calc-display').textContent = calcDisplay;
+            calcMemory = null;
+            calcOperator = null;
+        }
+
+        function clearCalc() {
+            calcDisplay = '0';
+            calcMemory = null;
+            calcOperator = null;
+            document.getElementById('calc-display').textContent = calcDisplay;
+        }
+    </script>
+</body>
+</html>
+

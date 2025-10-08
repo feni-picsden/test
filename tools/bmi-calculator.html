@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free BMI calculator - Calculate your Body Mass Index and find out if you're underweight, normal weight, overweight, or obese.">
+    <meta name="keywords" content="BMI calculator, body mass index, weight calculator, health calculator">
+    <title>BMI Calculator - Calculate Body Mass Index | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>BMI Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>⚖️ BMI Calculator</h1>
+                    <p>Calculate your Body Mass Index and health category</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        The Body Mass Index (BMI) calculator is a widely-used tool to assess whether your weight is healthy for your height. BMI is a simple calculation that provides a reliable indicator of body fatness for most people. Our calculator instantly computes your BMI and categorizes it into standard health classifications: Underweight (below 18.5), Normal weight (18.5-24.9), Overweight (25-29.9), or Obese (30 and above). While BMI doesn't directly measure body fat, it's a useful screening tool recommended by health professionals worldwide. This free tool helps you monitor your health, set fitness goals, and make informed decisions about your wellness journey.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter your <strong>weight in kilograms</strong> (e.g., 70 kg)</li>
+                        <li>Enter your <strong>height in centimeters</strong> (e.g., 175 cm)</li>
+                        <li>Click the <strong>"Calculate BMI"</strong> button</li>
+                        <li>View your BMI score and health category classification</li>
+                        <li>Review the BMI categories chart to understand your result</li>
+                        <li>Consult with healthcare professionals for personalized health advice</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateBMI();">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg):</label>
+                            <input type="number" id="weight" class="input-field" placeholder="e.g., 70" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="height">Height (cm):</label>
+                            <input type="number" id="height" class="input-field" placeholder="e.g., 175" step="0.1" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate BMI</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="age-calculator.html" class="related-card">
+                            <div class="tool-icon">🎂</div>
+                            <div class="tool-name">Age Calculator</div>
+                        </a>
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            
+            const weightError = validateNumber(weight, 'weight');
+            const heightError = validateNumber(height, 'height');
+            
+            if (weightError || heightError) {
+                showResult('result', weightError || heightError, true);
+                return;
+            }
+            
+            const heightInMeters = height / 100;
+            const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+            
+            let category = '';
+            let emoji = '';
+            let color = '';
+            
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                emoji = '📉';
+                color = '#ffc107';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'Normal weight';
+                emoji = '✅';
+                color = '#28a745';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'Overweight';
+                emoji = '⚠️';
+                color = '#ff9800';
+            } else {
+                category = 'Obese';
+                emoji = '🔴';
+                color = '#dc3545';
+            }
+            
+            showResult('result', `
+                <h3>Your BMI Result:</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: ${color}; margin: 1rem 0;">
+                    ${emoji} ${bmi}
+                </p>
+                <p style="font-size: 1.2rem; font-weight: 600;">Category: ${category}</p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <h4>BMI Categories:</h4>
+                <ul style="line-height: 2;">
+                    <li>Under 18.5: Underweight</li>
+                    <li>18.5 - 24.9: Normal weight</li>
+                    <li>25 - 29.9: Overweight</li>
+                    <li>30 and above: Obese</li>
+                </ul>
+            `);
+        }
+    </script>
+</body>
+</html>
+

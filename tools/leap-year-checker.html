@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leap year checker - Check if any year is a leap year quickly and easily.">
+    <meta name="keywords" content="leap year checker, leap year calculator, is leap year, year checker">
+    <title>Leap Year Checker | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Leap Year Checker</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📆 Leap Year Checker</h1>
+                    <p>Check if a year is a leap year</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Instantly determine whether any year is a leap year with our leap year checker. Leap years occur every four years (with some exceptions) to keep our calendar synchronized with Earth's orbit around the sun. These years have 366 days instead of the usual 365, with February getting an extra day (29th). This tool is perfect for calendar planning, understanding date calculations, historical research, birthday tracking for leap day babies, or simply satisfying curiosity. The checker uses the official leap year rules: divisible by 4 but not by 100, unless also divisible by 400. Know instantly if any year has 365 or 366 days.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>year</strong> you want to check (e.g., 2024, 2025, 2100)</li>
+                        <li>Click the <strong>"Check"</strong> button</li>
+                        <li>See if the year is a leap year (366 days) or not (365 days)</li>
+                        <li>View how many days February has in that year</li>
+                        <li><strong>Fun fact:</strong> Leap years include 2020, 2024, 2028, but not 1900 or 2100</li>
+                        <li><strong>Rule:</strong> Leap if divisible by 4, except centuries unless divisible by 400</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); checkLeapYear();">
+                        <div class="form-group">
+                            <label for="year-input">Enter Year:</label>
+                            <input type="number" id="year-input" class="input-field" placeholder="e.g., 2024" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Check</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="age-calculator.html" class="related-card">
+                            <div class="tool-icon">🎂</div>
+                            <div class="tool-name">Age Calculator</div>
+                        </a>
+                        <a href="date-difference.html" class="related-card">
+                            <div class="tool-icon">📅</div>
+                            <div class="tool-name">Date Difference</div>
+                        </a>
+                        <a href="odd-even-checker.html" class="related-card">
+                            <div class="tool-icon">🔢</div>
+                            <div class="tool-name">Odd/Even Checker</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function checkLeapYear() {
+            const year = parseInt(document.getElementById('year-input').value);
+            
+            const yearError = validateNumber(year, 'year');
+            
+            if (yearError) {
+                showResult('result', yearError, true);
+                return;
+            }
+            
+            const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+            
+            if (isLeap) {
+                showResult('result', `
+                    <div style="text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                        <h3 style="color: #28a745; font-size: 2rem; margin-bottom: 1rem;">${year} is a Leap Year!</h3>
+                        <p style="font-size: 1.1rem;">This year has <strong>366 days</strong>.</p>
+                        <p style="margin-top: 1rem; color: #666;">February has 29 days in this year.</p>
+                    </div>
+                `);
+            } else {
+                showResult('result', `
+                    <div style="text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">❌</div>
+                        <h3 style="color: #dc3545; font-size: 2rem; margin-bottom: 1rem;">${year} is NOT a Leap Year</h3>
+                        <p style="font-size: 1.1rem;">This year has <strong>365 days</strong>.</p>
+                        <p style="margin-top: 1rem; color: #666;">February has 28 days in this year.</p>
+                    </div>
+                `);
+            }
+        }
+    </script>
+</body>
+</html>
+

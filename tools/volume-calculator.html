@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Volume calculator - Calculate volume of cube, cylinder, and sphere shapes.">
+    <meta name="keywords" content="volume calculator, cube volume, cylinder volume, sphere volume">
+    <title>Volume Calculator - Cube, Cylinder, Sphere | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Volume Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📦 Volume Calculator</h1>
+                    <p>Calculate volume of 3D shapes</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Calculate the volume of three-dimensional shapes including cubes, cylinders, and spheres with precision. Perfect for science projects, engineering calculations, shipping package measurements, liquid container capacity, storage planning, or geometry education. Understanding volume is crucial for many practical applications from determining how much paint you need for a cylindrical tank to calculating storage capacity. The calculator uses standard geometric formulas and shows which formula was applied for transparency. Whether you're a student studying solid geometry, a professional needing quick volume calculations, or someone planning storage solutions, this tool provides accurate cubic measurements instantly.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Select the <strong>3D shape</strong> (Cube, Cylinder, or Sphere)</li>
+                        <li>Enter the required dimensions:
+                            <ul style="margin-top: 0.5rem;">
+                                <li><strong>Cube:</strong> Side length</li>
+                                <li><strong>Cylinder:</strong> Radius and Height</li>
+                                <li><strong>Sphere:</strong> Radius</li>
+                            </ul>
+                        </li>
+                        <li>Click <strong>"Calculate Volume"</strong> to see the result</li>
+                        <li>View the volume in cubic units with the formula displayed</li>
+                        <li><strong>Example:</strong> Cube with side 5 = 125 cubic units</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateVolume();">
+                        <div class="form-group">
+                            <label for="volume-shape">Select Shape:</label>
+                            <select id="volume-shape" class="input-field" onchange="updateVolumeInputs()">
+                                <option value="cube">Cube</option>
+                                <option value="cylinder">Cylinder</option>
+                                <option value="sphere">Sphere</option>
+                            </select>
+                        </div>
+
+                        <div id="volume-inputs">
+                            <div class="form-group">
+                                <label for="volume-side">Side:</label>
+                                <input type="number" id="volume-side" class="input-field" placeholder="e.g., 5" step="0.01">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate Volume</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="area-calculator.html" class="related-card">
+                            <div class="tool-icon">📐</div>
+                            <div class="tool-name">Area Calculator</div>
+                        </a>
+                        <a href="speed-calculator.html" class="related-card">
+                            <div class="tool-icon">🚗</div>
+                            <div class="tool-name">Speed Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function updateVolumeInputs() {
+            const shape = document.getElementById('volume-shape').value;
+            const inputsDiv = document.getElementById('volume-inputs');
+            
+            if (shape === 'cube') {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="volume-side">Side Length:</label>
+                        <input type="number" id="volume-side" class="input-field" placeholder="e.g., 5" step="0.01" required>
+                    </div>
+                `;
+            } else if (shape === 'cylinder') {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="volume-radius">Radius:</label>
+                        <input type="number" id="volume-radius" class="input-field" placeholder="e.g., 3" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="volume-height">Height:</label>
+                        <input type="number" id="volume-height" class="input-field" placeholder="e.g., 10" step="0.01" required>
+                    </div>
+                `;
+            } else {
+                inputsDiv.innerHTML = `
+                    <div class="form-group">
+                        <label for="volume-radius">Radius:</label>
+                        <input type="number" id="volume-radius" class="input-field" placeholder="e.g., 4" step="0.01" required>
+                    </div>
+                `;
+            }
+        }
+
+        function calculateVolume() {
+            const shape = document.getElementById('volume-shape').value;
+            let volume;
+            let formula;
+            
+            if (shape === 'cube') {
+                const side = parseFloat(document.getElementById('volume-side').value);
+                
+                const sideError = validateNumber(side, 'side');
+                
+                if (sideError) {
+                    showResult('result', sideError, true);
+                    return;
+                }
+                
+                volume = side * side * side;
+                formula = 'side³';
+            } else if (shape === 'cylinder') {
+                const radius = parseFloat(document.getElementById('volume-radius').value);
+                const height = parseFloat(document.getElementById('volume-height').value);
+                
+                const radiusError = validateNumber(radius, 'radius');
+                const heightError = validateNumber(height, 'height');
+                
+                if (radiusError || heightError) {
+                    showResult('result', radiusError || heightError, true);
+                    return;
+                }
+                
+                volume = Math.PI * radius * radius * height;
+                formula = 'π × r² × h';
+            } else {
+                const radius = parseFloat(document.getElementById('volume-radius').value);
+                
+                const radiusError = validateNumber(radius, 'radius');
+                
+                if (radiusError) {
+                    showResult('result', radiusError, true);
+                    return;
+                }
+                
+                volume = (4/3) * Math.PI * Math.pow(radius, 3);
+                formula = '4/3 × π × r³';
+            }
+            
+            showResult('result', `
+                <h3>Volume Result:</h3>
+                <p style="font-size: 2.5rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${volume.toFixed(2)} units³
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <p><strong>Shape:</strong> ${shape.charAt(0).toUpperCase() + shape.slice(1)}</p>
+                <p><strong>Formula:</strong> ${formula}</p>
+                <p><strong>Volume:</strong> ${volume.toFixed(2)} cubic units</p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

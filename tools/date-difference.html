@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate the difference between two dates in days, weeks, months, and years.">
+    <meta name="keywords" content="date difference calculator, days between dates, date calculator">
+    <title>Date Difference Calculator | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Date Difference Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📅 Date Difference Calculator</h1>
+                    <p>Calculate days, months, and years between two dates</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Calculate the exact time difference between any two dates with our date difference calculator. Perfect for tracking project durations, calculating age differences, planning events, determining relationship milestones, or measuring time between historical events. The tool automatically provides results in multiple formats: days, weeks, months, and years. Whether you're managing deadlines, tracking anniversaries, calculating contract lengths, or satisfying curiosity about time spans, this calculator handles all the complex date math for you, including leap years and varying month lengths, ensuring accurate calculations every time.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Select the <strong>start date</strong> using the date picker</li>
+                        <li>Select the <strong>end date</strong> using the date picker</li>
+                        <li>Click <strong>"Calculate"</strong> to compute the difference</li>
+                        <li>View results in days, weeks, months, and years</li>
+                        <li>The calculator works with any date order (past to future or vice versa)</li>
+                        <li><strong>Use cases:</strong> Project planning, event countdowns, age calculations</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateDateDiff();">
+                        <div class="form-group">
+                            <label for="start-date">Start Date:</label>
+                            <input type="date" id="start-date" class="input-field" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="end-date">End Date:</label>
+                            <input type="date" id="end-date" class="input-field" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="age-calculator.html" class="related-card">
+                            <div class="tool-icon">🎂</div>
+                            <div class="tool-name">Age Calculator</div>
+                        </a>
+                        <a href="countdown-timer.html" class="related-card">
+                            <div class="tool-icon">⏱️</div>
+                            <div class="tool-name">Countdown Timer</div>
+                        </a>
+                        <a href="leap-year-checker.html" class="related-card">
+                            <div class="tool-icon">📆</div>
+                            <div class="tool-name">Leap Year Checker</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateDateDiff() {
+            const startDate = document.getElementById('start-date').value;
+            const endDate = document.getElementById('end-date').value;
+            
+            if (!startDate || !endDate) {
+                showResult('result', '⚠️ Please select both dates', true);
+                return;
+            }
+            
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const diffWeeks = Math.floor(diffDays / 7);
+            const diffMonths = Math.floor(diffDays / 30.44);
+            const diffYears = Math.floor(diffDays / 365.25);
+            
+            const direction = end > start ? 'from start to end' : 'from end to start';
+            
+            showResult('result', `
+                <h3>Date Difference:</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${diffDays} Days
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <table style="width: 100%; line-height: 2.5;">
+                    <tr><td><strong>Days:</strong></td><td style="text-align: right;">${diffDays}</td></tr>
+                    <tr><td><strong>Weeks:</strong></td><td style="text-align: right;">${diffWeeks} weeks, ${diffDays % 7} days</td></tr>
+                    <tr><td><strong>Months:</strong></td><td style="text-align: right;">~${diffMonths} months</td></tr>
+                    <tr><td><strong>Years:</strong></td><td style="text-align: right;">~${diffYears} years</td></tr>
+                </table>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    Direction: ${direction}
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

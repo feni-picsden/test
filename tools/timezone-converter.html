@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Time zone converter - Convert time between different time zones around the world.">
+    <meta name="keywords" content="time zone converter, timezone calculator, world clock, time conversion">
+    <title>Time Zone Converter | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Time Zone Converter</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>🌍 Time Zone Converter</h1>
+                    <p>Convert time between different time zones</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Navigate global time zones effortlessly with our time zone converter. Essential for scheduling international meetings, coordinating with remote teams, planning overseas calls, or understanding broadcast times from different countries. The tool converts between major time zones including UTC, EST, PST, CET, IST, CST, JST, and AEST. It automatically indicates whether the converted time falls on the next day, previous day, or same day, eliminating confusion. Perfect for business professionals, travelers, students with international connections, and anyone working across time zones. Stay synchronized with the world no matter where you are.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>time</strong> you want to convert using the time picker</li>
+                        <li>Select the <strong>source timezone</strong> (where the time is from)</li>
+                        <li>Select the <strong>target timezone</strong> (where you want to convert to)</li>
+                        <li>Click <strong>"Convert"</strong> to see the converted time</li>
+                        <li>Note any day change indicators (next day/previous day)</li>
+                        <li><strong>Example:</strong> 10:00 AM EST = 3:00 PM CET (same day)</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); convertTimezone();">
+                        <div class="form-group">
+                            <label for="time-input">Time:</label>
+                            <input type="time" id="time-input" class="input-field" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="from-timezone">From Timezone:</label>
+                            <select id="from-timezone" class="input-field">
+                                <option value="0">UTC (GMT+0)</option>
+                                <option value="-5">EST (GMT-5)</option>
+                                <option value="-8">PST (GMT-8)</option>
+                                <option value="1">CET (GMT+1)</option>
+                                <option value="5.5">IST (GMT+5:30)</option>
+                                <option value="8">CST (GMT+8)</option>
+                                <option value="9">JST (GMT+9)</option>
+                                <option value="10">AEST (GMT+10)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="to-timezone">To Timezone:</label>
+                            <select id="to-timezone" class="input-field">
+                                <option value="0">UTC (GMT+0)</option>
+                                <option value="-5">EST (GMT-5)</option>
+                                <option value="-8">PST (GMT-8)</option>
+                                <option value="1">CET (GMT+1)</option>
+                                <option value="5.5">IST (GMT+5:30)</option>
+                                <option value="8">CST (GMT+8)</option>
+                                <option value="9">JST (GMT+9)</option>
+                                <option value="10">AEST (GMT+10)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Convert</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="countdown-timer.html" class="related-card">
+                            <div class="tool-icon">⏱️</div>
+                            <div class="tool-name">Countdown Timer</div>
+                        </a>
+                        <a href="date-difference.html" class="related-card">
+                            <div class="tool-icon">📅</div>
+                            <div class="tool-name">Date Difference</div>
+                        </a>
+                        <a href="currency-converter.html" class="related-card">
+                            <div class="tool-icon">💱</div>
+                            <div class="tool-name">Currency Converter</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function convertTimezone() {
+            const timeInput = document.getElementById('time-input').value;
+            const fromTimezone = parseFloat(document.getElementById('from-timezone').value);
+            const toTimezone = parseFloat(document.getElementById('to-timezone').value);
+            
+            if (!timeInput) {
+                showResult('result', '⚠️ Please enter a time', true);
+                return;
+            }
+            
+            const [hours, minutes] = timeInput.split(':').map(Number);
+            
+            let utcHours = hours - fromTimezone;
+            let targetHours = utcHours + toTimezone;
+            
+            let dayChange = '';
+            if (targetHours >= 24) {
+                targetHours -= 24;
+                dayChange = ' (next day)';
+            } else if (targetHours < 0) {
+                targetHours += 24;
+                dayChange = ' (previous day)';
+            }
+            
+            const formattedTime = `${String(Math.floor(targetHours)).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+            
+            showResult('result', `
+                <h3>Converted Time:</h3>
+                <p style="font-size: 2.5rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${formattedTime}${dayChange}
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <p style="font-size: 1.1rem;">
+                    <strong>From:</strong> ${timeInput} (GMT${fromTimezone >= 0 ? '+' : ''}${fromTimezone})<br>
+                    <strong>To:</strong> ${formattedTime} (GMT${toTimezone >= 0 ? '+' : ''}${toTimezone})
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

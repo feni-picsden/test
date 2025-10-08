@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free currency converter - Convert between major world currencies including USD, EUR, GBP, INR, and JPY.">
+    <meta name="keywords" content="currency converter, exchange rate, money converter, forex calculator">
+    <title>Currency Converter - Convert World Currencies | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Currency Converter</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>💱 Currency Converter</h1>
+                    <p>Convert between major world currencies</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our currency converter helps you quickly convert amounts between major world currencies including USD, EUR, GBP, INR, JPY, CAD, and AUD. Essential for international travelers, online shoppers, business professionals, and anyone dealing with foreign currencies. Get instant conversions with exchange rates displayed clearly. Perfect for planning trips abroad, comparing prices across international websites, calculating business expenses, or simply understanding currency values. The tool shows both the converted amount and the exchange rate used, helping you make informed financial decisions when dealing with multiple currencies.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>amount</strong> you want to convert</li>
+                        <li>Select the <strong>source currency</strong> (currency you're converting from)</li>
+                        <li>Select the <strong>target currency</strong> (currency you're converting to)</li>
+                        <li>Click <strong>"Convert"</strong> to see the converted amount</li>
+                        <li>View the exchange rate and converted value</li>
+                        <li><strong>Note:</strong> Uses approximate exchange rates for demonstration purposes</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); convertCurrency();">
+                        <div class="form-group">
+                            <label for="amount-currency">Amount:</label>
+                            <input type="number" id="amount-currency" class="input-field" placeholder="e.g., 100" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="from-currency">From:</label>
+                            <select id="from-currency" class="input-field">
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="INR">INR - Indian Rupee</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                                <option value="AUD">AUD - Australian Dollar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="to-currency">To:</label>
+                            <select id="to-currency" class="input-field">
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="INR">INR - Indian Rupee</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                                <option value="AUD">AUD - Australian Dollar</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Convert</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="temperature-converter.html" class="related-card">
+                            <div class="tool-icon">🌡️</div>
+                            <div class="tool-name">Temperature Converter</div>
+                        </a>
+                        <a href="percentage-calculator.html" class="related-card">
+                            <div class="tool-icon">📊</div>
+                            <div class="tool-name">Percentage Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount-currency').value);
+            const fromCurrency = document.getElementById('from-currency').value;
+            const toCurrency = document.getElementById('to-currency').value;
+            
+            const amountError = validateNumber(amount, 'amount');
+            
+            if (amountError) {
+                showResult('result', amountError, true);
+                return;
+            }
+            
+            // Exchange rates relative to USD
+            const exchangeRates = {
+                USD: 1,
+                EUR: 0.92,
+                GBP: 0.79,
+                INR: 83.12,
+                JPY: 149.50,
+                CAD: 1.35,
+                AUD: 1.52
+            };
+            
+            // Convert to USD first, then to target currency
+            const amountInUSD = amount / exchangeRates[fromCurrency];
+            const convertedAmount = amountInUSD * exchangeRates[toCurrency];
+            const rate = exchangeRates[toCurrency] / exchangeRates[fromCurrency];
+            
+            showResult('result', `
+                <h3>Converted Amount:</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${convertedAmount.toFixed(2)} ${toCurrency}
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <table style="width: 100%; line-height: 2;">
+                    <tr>
+                        <td><strong>From:</strong></td>
+                        <td style="text-align: right;">${amount.toFixed(2)} ${fromCurrency}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>To:</strong></td>
+                        <td style="text-align: right;">${convertedAmount.toFixed(2)} ${toCurrency}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exchange Rate:</strong></td>
+                        <td style="text-align: right;">1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: #999;">
+                    Note: Using approximate exchange rates for demonstration
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

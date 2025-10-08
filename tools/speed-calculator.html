@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Speed calculator - Calculate speed, distance, or time using the speed formula.">
+    <meta name="keywords" content="speed calculator, distance calculator, time calculator, speed formula">
+    <title>Speed/Distance/Time Calculator | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Speed Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>🚗 Speed/Distance/Time Calculator</h1>
+                    <p>Calculate speed from distance and time</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Calculate speed instantly using the fundamental physics formula: Speed = Distance ÷ Time. Perfect for trip planning, understanding average speeds, analyzing running or cycling performance, solving physics problems, or satisfying curiosity about travel times. The calculator provides results in both kilometers per hour (km/h) and miles per hour (mph), making it useful regardless of which measurement system you prefer. Whether you're planning a road trip, analyzing your workout pace, helping students with homework, or estimating travel times, this calculator performs accurate speed calculations based on your distance and time inputs.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>distance traveled</strong> in kilometers</li>
+                        <li>Enter the <strong>time taken</strong> in hours (use decimals for partial hours)</li>
+                        <li>Click <strong>"Calculate Speed"</strong> to see the result</li>
+                        <li>View the speed in both km/h and mph</li>
+                        <li><strong>Example:</strong> 100 km in 2 hours = 50 km/h average speed</li>
+                        <li><strong>Tip:</strong> For minutes, convert to hours (e.g., 30 min = 0.5 hours)</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculateSpeed();">
+                        <div class="form-group">
+                            <label for="distance">Distance (km):</label>
+                            <input type="number" id="distance" class="input-field" placeholder="e.g., 100" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time-hours">Time (hours):</label>
+                            <input type="number" id="time-hours" class="input-field" placeholder="e.g., 2" step="0.01" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate Speed</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="area-calculator.html" class="related-card">
+                            <div class="tool-icon">📐</div>
+                            <div class="tool-name">Area Calculator</div>
+                        </a>
+                        <a href="volume-calculator.html" class="related-card">
+                            <div class="tool-icon">📦</div>
+                            <div class="tool-name">Volume Calculator</div>
+                        </a>
+                        <a href="simple-calculator.html" class="related-card">
+                            <div class="tool-icon">🧮</div>
+                            <div class="tool-name">Simple Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculateSpeed() {
+            const distance = parseFloat(document.getElementById('distance').value);
+            const time = parseFloat(document.getElementById('time-hours').value);
+            
+            const distanceError = validateNumber(distance, 'distance');
+            const timeError = validateNumber(time, 'time');
+            
+            if (distanceError || timeError) {
+                showResult('result', distanceError || timeError, true);
+                return;
+            }
+            
+            if (time === 0) {
+                showResult('result', '⚠️ Time cannot be zero', true);
+                return;
+            }
+            
+            const speed = distance / time;
+            const speedMph = speed * 0.621371;
+            
+            showResult('result', `
+                <h3>Speed Calculation:</h3>
+                <p style="font-size: 2.5rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${speed.toFixed(2)} km/h
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <table style="width: 100%; line-height: 2.5;">
+                    <tr><td><strong>Speed:</strong></td><td style="text-align: right;">${speed.toFixed(2)} km/h</td></tr>
+                    <tr><td><strong>Speed:</strong></td><td style="text-align: right;">${speedMph.toFixed(2)} mph</td></tr>
+                    <tr><td><strong>Distance:</strong></td><td style="text-align: right;">${distance} km</td></tr>
+                    <tr><td><strong>Time:</strong></td><td style="text-align: right;">${time} hours</td></tr>
+                </table>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    Formula: Speed = Distance ÷ Time
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

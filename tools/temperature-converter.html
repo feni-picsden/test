@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Temperature converter - Convert between Celsius, Fahrenheit, and Kelvin.">
+    <meta name="keywords" content="temperature converter, celsius to fahrenheit, fahrenheit to celsius, kelvin converter">
+    <title>Temperature Converter | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Temperature Converter</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>🌡️ Temperature Converter</h1>
+                    <p>Convert between Celsius, Fahrenheit, and Kelvin</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our temperature converter instantly converts between Celsius (°C), Fahrenheit (°F), and Kelvin (K) temperature scales. Essential for cooking with international recipes, understanding weather forecasts from different countries, scientific calculations, travel planning, or educational purposes. The converter handles all common temperature scales used worldwide and provides precise conversions using standard formulas. Whether you're following a recipe that uses Celsius when your oven shows Fahrenheit, checking if you need a jacket based on foreign weather reports, conducting scientific experiments, or simply curious about temperature equivalents, this tool makes temperature conversions effortless and accurate.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>temperature value</strong> you want to convert</li>
+                        <li>Select the <strong>source unit</strong> (Celsius, Fahrenheit, or Kelvin)</li>
+                        <li>Select the <strong>target unit</strong> you want to convert to</li>
+                        <li>Click <strong>"Convert"</strong> to see the result</li>
+                        <li>View the converted temperature with both values displayed</li>
+                        <li><strong>Quick reference:</strong> Water freezes at 0°C (32°F, 273.15K) and boils at 100°C (212°F, 373.15K)</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); convertTemperature();">
+                        <div class="form-group">
+                            <label for="temp-value">Temperature:</label>
+                            <input type="number" id="temp-value" class="input-field" placeholder="e.g., 25" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temp-from">From:</label>
+                            <select id="temp-from" class="input-field">
+                                <option value="celsius">Celsius (°C)</option>
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                                <option value="kelvin">Kelvin (K)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temp-to">To:</label>
+                            <select id="temp-to" class="input-field">
+                                <option value="fahrenheit">Fahrenheit (°F)</option>
+                                <option value="celsius">Celsius (°C)</option>
+                                <option value="kelvin">Kelvin (K)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Convert</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="currency-converter.html" class="related-card">
+                            <div class="tool-icon">💱</div>
+                            <div class="tool-name">Currency Converter</div>
+                        </a>
+                        <a href="speed-calculator.html" class="related-card">
+                            <div class="tool-icon">🚗</div>
+                            <div class="tool-name">Speed Calculator</div>
+                        </a>
+                        <a href="area-calculator.html" class="related-card">
+                            <div class="tool-icon">📐</div>
+                            <div class="tool-name">Area Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function convertTemperature() {
+            const tempValue = parseFloat(document.getElementById('temp-value').value);
+            const tempFrom = document.getElementById('temp-from').value;
+            const tempTo = document.getElementById('temp-to').value;
+            
+            const tempError = validateNumber(tempValue, 'temperature');
+            
+            if (tempError) {
+                showResult('result', tempError, true);
+                return;
+            }
+            
+            let result;
+            let celsius;
+            
+            // Convert to Celsius first
+            if (tempFrom === 'celsius') {
+                celsius = tempValue;
+            } else if (tempFrom === 'fahrenheit') {
+                celsius = (tempValue - 32) * 5/9;
+            } else {
+                celsius = tempValue - 273.15;
+            }
+            
+            // Convert from Celsius to target
+            if (tempTo === 'celsius') {
+                result = celsius;
+            } else if (tempTo === 'fahrenheit') {
+                result = (celsius * 9/5) + 32;
+            } else {
+                result = celsius + 273.15;
+            }
+            
+            const units = {
+                celsius: '°C',
+                fahrenheit: '°F',
+                kelvin: 'K'
+            };
+            
+            showResult('result', `
+                <h3>Converted Temperature:</h3>
+                <p style="font-size: 2.5rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${result.toFixed(2)} ${units[tempTo]}
+                </p>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #ddd;">
+                <p style="font-size: 1.1rem;">
+                    <strong>From:</strong> ${tempValue} ${units[tempFrom]}<br>
+                    <strong>To:</strong> ${result.toFixed(2)} ${units[tempTo]}
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+

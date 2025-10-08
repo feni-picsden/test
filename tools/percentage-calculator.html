@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free percentage calculator - Calculate percentage of any number quickly and easily.">
+    <meta name="keywords" content="percentage calculator, percent calculator, percentage of number">
+    <title>Percentage Calculator - Calculate Percent | Utility Tools</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="site-logo">🛠️ Utility Tools</h1>
+                <nav class="main-nav">
+                    <a href="../index.html" class="nav-item">Home</a>
+                    <a href="../index.html#tools" class="nav-item">All Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-page">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>›</span>
+                <span>Percentage Calculator</span>
+            </div>
+
+            <div class="tool-container">
+                <div class="tool-header">
+                    <h1>📊 Percentage Calculator</h1>
+                    <p>Calculate percentage of any number instantly</p>
+                </div>
+
+                <!-- About This Tool -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">About This Tool</h2>
+                    <p style="line-height: 1.8; color: #555;">
+                        Our percentage calculator makes it easy to find any percentage of any number. This essential math tool is perfect for calculating discounts, tax amounts, tips, grades, statistics, or any situation where you need to find a percentage value. Simply enter the percentage and the number you want to calculate from, and get instant results. Whether you're shopping and need to calculate a 20% discount, figuring out sales tax, calculating your exam score, or working on business analytics, this tool provides quick and accurate percentage calculations without the need for manual math or complicated formulas.
+                    </p>
+                </div>
+
+                <!-- How to Use -->
+                <div class="tool-content-card" style="margin-bottom: 2rem;">
+                    <h2 style="color: #007BFF; margin-bottom: 1rem;">How to Use</h2>
+                    <ol style="line-height: 2; color: #555; padding-left: 1.5rem;">
+                        <li>Enter the <strong>percentage value</strong> (e.g., 20 for 20%)</li>
+                        <li>Enter the <strong>number</strong> you want to calculate the percentage of</li>
+                        <li>Click <strong>"Calculate"</strong> to see the result</li>
+                        <li>View the calculated value with the formula explanation</li>
+                        <li><strong>Example:</strong> "What is 20% of 200?" = 40</li>
+                    </ol>
+                </div>
+
+                <div class="tool-content-card">
+                    <form onsubmit="event.preventDefault(); calculatePercentage();">
+                        <div class="form-group">
+                            <label>What is</label>
+                            <input type="number" id="percent-value" class="input-field" placeholder="e.g., 20" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>% of</label>
+                            <input type="number" id="percent-of" class="input-field" placeholder="e.g., 200" step="0.01" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Calculate</button>
+                    </form>
+
+                    <div id="result" class="result-box"></div>
+                </div>
+
+                <div class="related-tools">
+                    <h3>Related Tools</h3>
+                    <div class="related-grid">
+                        <a href="percentage-change.html" class="related-card">
+                            <div class="tool-icon">📈</div>
+                            <div class="tool-name">Percentage Change</div>
+                        </a>
+                        <a href="tip-calculator.html" class="related-card">
+                            <div class="tool-icon">💵</div>
+                            <div class="tool-name">Tip Calculator</div>
+                        </a>
+                        <a href="loan-calculator.html" class="related-card">
+                            <div class="tool-icon">💰</div>
+                            <div class="tool-name">Loan Calculator</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Utility Tools. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        function calculatePercentage() {
+            const percentValue = parseFloat(document.getElementById('percent-value').value);
+            const percentOf = parseFloat(document.getElementById('percent-of').value);
+            
+            const percentError = validateNumber(percentValue, 'percentage');
+            const ofError = validateNumber(percentOf, 'number');
+            
+            if (percentError || ofError) {
+                showResult('result', percentError || ofError, true);
+                return;
+            }
+            
+            const result = (percentValue / 100) * percentOf;
+            
+            showResult('result', `
+                <h3>Result:</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: #007BFF; margin: 1rem 0;">
+                    ${result.toFixed(2)}
+                </p>
+                <p style="font-size: 1.1rem;">
+                    ${percentValue}% of ${percentOf} = <strong>${result.toFixed(2)}</strong>
+                </p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #ddd;">
+                <p style="font-size: 0.9rem; color: #666;">
+                    Formula: (${percentValue} ÷ 100) × ${percentOf} = ${result.toFixed(2)}
+                </p>
+            `);
+        }
+    </script>
+</body>
+</html>
+
